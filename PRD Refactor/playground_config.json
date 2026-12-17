@@ -1,0 +1,66 @@
+{
+  "schema": [
+    {
+      "name": "recruitChancePct",
+      "type": "number",
+      "label": "Base Wild Recruit Chance (%)",
+      "default": 12,
+      "min": 5,
+      "max": 35,
+      "step": 1
+    },
+    {
+      "name": "sightRadius",
+      "type": "number",
+      "label": "Sight Radius (Tiles)",
+      "default": 6,
+      "min": 3,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "name": "healPercent",
+      "type": "number",
+      "label": "Heal Skill (% Max HP)",
+      "default": 45,
+      "min": 20,
+      "max": 80,
+      "step": 5
+    },
+    {
+      "name": "codeEchoPickupScore",
+      "type": "number",
+      "label": "Code Echo Pickup Value",
+      "default": 15,
+      "min": 5,
+      "max": 50,
+      "step": 5
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Default Music Volume",
+      "default": 0.3,
+      "min": 0,
+      "max": 1,
+      "step": 0.1
+    },
+    {
+      "name": "defaultSfxVolume",
+      "type": "number",
+      "label": "Default SFX Volume",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "step": 0.1
+    }
+  ],
+  "values": {
+    "recruitChancePct": 12,
+    "sightRadius": 6,
+    "healPercent": 45,
+    "codeEchoPickupScore": 15,
+    "defaultMusicVolume": 0.3,
+    "defaultSfxVolume": 0.6
+  }
+}
