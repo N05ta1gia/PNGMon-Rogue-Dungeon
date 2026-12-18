@@ -1,0 +1,62 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PNGMon Rogue Dungeon</title>
+    <style>
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        background-color: #0f172a;
+      }
+      #pngmon-error-overlay {
+        display: none;
+        position: fixed;
+        inset: 12px;
+        z-index: 999999;
+        background: rgba(10, 14, 24, 0.96);
+        color: #ff6b6b;
+        border: 2px solid #ff6b6b;
+        border-radius: 8px;
+        padding: 14px;
+        overflow: auto;
+        font-family: Consolas, monospace;
+        font-size: 13px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    </style>
+    <script>
+      (function () {
+        function showErr(title, detail) {
+          var box = document.getElementById('pngmon-error-overlay');
+          if (!box) {
+            box = document.createElement('div');
+            box.id = 'pngmon-error-overlay';
+            document.documentElement.appendChild(box);
+          }
+          box.style.display = 'block';
+          box.textContent += (box.textContent ? '\n\n---\n\n' : '') + title + '\n' + detail;
+        }
+        window.addEventListener('error', function (e) {
+          var loc = (e.filename || '') + (e.lineno ? ':' + e.lineno + ':' + e.colno : '');
+          var stack = (e.error && e.error.stack) ? e.error.stack : '';
+          showErr('ERROR: ' + (e.message || 'Unknown error'), loc + (stack ? '\n' + stack : ''));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var reason = e.reason;
+          var msg = (reason && reason.stack) ? reason.stack : String(reason);
+          showErr('UNHANDLED PROMISE REJECTION', msg);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
